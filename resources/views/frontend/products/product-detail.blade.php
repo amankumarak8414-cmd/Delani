@@ -320,10 +320,8 @@
                                                         let size = $("select[name='size']").val();
                                                         let color = $("select[name='color']").val();
 
-                                                        // Agar size choose nahi kiya to null bhejo
                                                         if (size === "") size = null;
                                                         if (color === "") color = null;
-
 
                                                         $.ajax({
                                                             url: "{{ route('cart.store') }}",
@@ -342,8 +340,10 @@
                                                                         icon: "success",
                                                                         title: response.message,
                                                                         showConfirmButton: false,
-                                                                        timer: 2000,
+                                                                        timer: 1500,
                                                                         timerProgressBar: true,
+                                                                    }).then(() => {
+                                                                        location.reload(); // ✅ success ke baad refresh
                                                                     });
                                                                 } else {
                                                                     Swal.fire({
@@ -351,6 +351,9 @@
                                                                         icon: "info",
                                                                         title: response.message,
                                                                         showConfirmButton: true,
+                                                                    }).then(() => {
+                                                                        location
+                                                                    .reload(); // ✅ already cart me hai tab bhi refresh
                                                                     });
                                                                 }
                                                             },
@@ -370,6 +373,7 @@
                                                     updatePrice();
                                                 });
                                             </script>
+
 
                                             <!-- Buy Now Button -->
                                             <a href="javascript:void(0)" class="btn btn-warning js-buynow-detail"
